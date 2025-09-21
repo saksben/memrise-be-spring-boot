@@ -7,7 +7,6 @@ import com.memrise.backend.dto.CreateCourseDto;
 import com.memrise.backend.dto.UpdateCourseDto;
 import com.memrise.backend.models.Course;
 import com.memrise.backend.repositories.CourseRepository;
-import com.memrise.backend.repositories.EnrollmentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
@@ -43,17 +42,17 @@ public class CourseService {
     // Create Course
     public Course create(CreateCourseDto dto) {
         Course course = new Course();
-        course.setName(dto.name);
-        course.setSlug(dto.slug);
-        course.setDescription(dto.description);
+        course.setName(dto.getName());
+        course.setSlug(dto.getSlug());
+        course.setDescription(dto.getDescription());
 
-        course.setAuthor(userRepository.findById(dto.authorId)
+        course.setAuthor(userRepository.findById(dto.getAuthorId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Author not found")));
 
-        course.setKnownLanguage(languageRepository.findById(dto.knownLanguageId)
+        course.setKnownLanguage(languageRepository.findById(dto.getKnownLanguageId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Known language not found")));
 
-        course.setLearnLanguage(languageRepository.findById(dto.learnLanguageId)
+        course.setLearnLanguage(languageRepository.findById(dto.getLearnLanguageId())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Learn language not found")));
 
         return courseRepository.save(course);
@@ -63,22 +62,22 @@ public class CourseService {
     public Course update(Long id, UpdateCourseDto dto) {
         Course course = findOne(id);
 
-        if (dto.name != null) course.setName(dto.name);
-        if (dto.slug != null) course.setSlug(dto.slug);
-        if (dto.description != null) course.setDescription(dto.description);
+        if (dto.getName() != null) course.setName(dto.getName());
+        if (dto.getSlug() != null) course.setSlug(dto.getSlug());
+        if (dto.getDescription() != null) course.setDescription(dto.getDescription());
 
-        if (dto.authorId != null) {
-            course.setAuthor(userRepository.findById(dto.authorId)
+        if (dto.getAuthorId() != null) {
+            course.setAuthor(userRepository.findById(dto.getAuthorId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Author not found")));
         }
 
-        if (dto.knownLanguageId != null) {
-            course.setKnownLanguage(languageRepository.findById(dto.knownLanguageId)
+        if (dto.getKnownLanguageId() != null) {
+            course.setKnownLanguage(languageRepository.findById(dto.getKnownLanguageId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Known language not found")));
         }
 
-        if (dto.learnLanguageId != null) {
-            course.setLearnLanguage(languageRepository.findById(dto.learnLanguageId)
+        if (dto.getLearnLanguageId() != null) {
+            course.setLearnLanguage(languageRepository.findById(dto.getLearnLanguageId())
                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Learn language not found")));
         }
 

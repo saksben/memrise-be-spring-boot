@@ -1,10 +1,9 @@
 package com.memrise.backend.dto;
 
-public class UpdateCourseDto {
-    public String name;
-    public String slug;
-    public String description;
-    public Long authorId;
-    public Long knownLanguageId;
-    public Long learnLanguageId;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+@Data
+@EqualsAndHashCode(callSuper = false)
+public class UpdateCourseDto extends CreateCourseDto {
 }

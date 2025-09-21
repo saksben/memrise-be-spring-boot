@@ -1,10 +1,13 @@
 package com.memrise.backend.dto;
 
+import lombok.Data;
+
+@Data
 public class CreateCourseDto {
-    public String name;
-    public String slug;
-    public String description;
-    public Long authorId;
-    public Long knownLanguageId;
-    public Long learnLanguageId;
+    private String name;
+    private String slug;
+    private String description;
+    private Long authorId;
+    private Long knownLanguageId;
+    private Long learnLanguageId;
 }

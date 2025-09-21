@@ -1,13 +1,16 @@
 package com.memrise.backend.dto;
 
+import lombok.Data;
+
+@Data
 public class CreateUserDto {
-    public String firstName;
-    public String lastName;
-    public Integer points;
-    public String username;
-    public String password;
-    public Integer toLearnPer;
-    public Integer toReviewPer;
-    public Integer toSpeedPer;
-    public Integer toDifficultPer;
+    private String firstName;
+    private String lastName;
+    private Integer points;
+    private String username;
+    private String password;
+    private Integer toLearnPer;
+    private Integer toReviewPer;
+    private Integer toSpeedPer;
+    private Integer toDifficultPer;
 }

@@ -34,29 +34,29 @@ public class UserService {
     // Create User
     public User create(CreateUserDto dto) {
         User user = new User();
-        user.setFirstName(dto.firstName);
-        user.setLastName(dto.lastName);
-        user.setPoints(dto.points != null ? dto.points : 0);
-        user.setUsername(dto.username);
-        user.setPassword(dto.password);
-        user.setToLearnPer(dto.toLearnPer != null ? dto.toLearnPer : 5);
-        user.setToReviewPer(dto.toReviewPer != null ? dto.toReviewPer : 25);
-        user.setToSpeedPer(dto.toSpeedPer != null ? dto.toSpeedPer : 100);
-        user.setToDifficultPer(dto.toDifficultPer != null ? dto.toDifficultPer : 5);
+        user.setFirstName(dto.getFirstName());
+        user.setLastName(dto.getLastName());
+        user.setPoints(dto.getPoints() != null ? dto.getPoints() : 0);
+        user.setUsername(dto.getUsername());
+        user.setPassword(dto.getPassword());
+        user.setToLearnPer(dto.getToLearnPer() != null ? dto.getToLearnPer() : 5);
+        user.setToReviewPer(dto.getToReviewPer() != null ? dto.getToReviewPer() : 25);
+        user.setToSpeedPer(dto.getToSpeedPer() != null ? dto.getToSpeedPer() : 100);
+        user.setToDifficultPer(dto.getToDifficultPer() != null ? dto.getToDifficultPer() : 5);
         return userRepository.save(user);
     }
 
     // Update User
     public User update(Long id, UpdateUserDto dto) {
         User user = findOne(id);
-        if (dto.firstName != null) user.setFirstName(dto.firstName);
-        if (dto.lastName != null) user.setLastName(dto.lastName);
-        if (dto.points != null) user.setPoints(dto.points);
-        if (dto.password != null) user.setPassword(dto.password);
-        if (dto.toLearnPer != null) user.setToLearnPer(dto.toLearnPer);
-        if (dto.toReviewPer != null) user.setToReviewPer(dto.toReviewPer);
-        if (dto.toSpeedPer != null) user.setToSpeedPer(dto.toSpeedPer);
-        if (dto.toDifficultPer != null) user.setToDifficultPer(dto.toDifficultPer);
+        if (dto.getFirstName() != null) user.setFirstName(dto.getFirstName());
+        if (dto.getLastName() != null) user.setLastName(dto.getLastName());
+        if (dto.getPoints() != null) user.setPoints(dto.getPoints());
+        if (dto.getPassword() != null) user.setPassword(dto.getPassword());
+        if (dto.getToLearnPer() != null) user.setToLearnPer(dto.getToLearnPer());
+        if (dto.getToReviewPer() != null) user.setToReviewPer(dto.getToReviewPer());
+        if (dto.getToSpeedPer() != null) user.setToSpeedPer(dto.getToSpeedPer());
+        if (dto.getToDifficultPer() != null) user.setToDifficultPer(dto.getToDifficultPer());
         return userRepository.save(user);
     }
 
