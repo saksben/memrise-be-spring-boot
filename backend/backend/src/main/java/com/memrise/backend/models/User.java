@@ -1,7 +1,10 @@
 package com.memrise.backend.models;
 
 import jakarta.persistence.*;
+
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -27,11 +30,18 @@ public class User {
     private Integer toDifficultPer = 5;
 
     // Relationships
+    // Courses that this User has created
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
-    private List<Course> createdCourses;
+    private Set<Course> createdCourses = new HashSet<>();
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private List<Enrollment> enrolledCourses;
+    // Courses that this User is enrolled in
+    @ManyToMany
+    @JoinTable(
+        name = "enrollments",
+        joinColumns = @JoinColumn(name = "user_id"),
+        inverseJoinColumns = @JoinColumn(name = "course_id")
+    )
+    private Set<Course> courses = new HashSet<>();
 
     // Getters and Setters
 
@@ -115,19 +125,19 @@ public class User {
         this.toDifficultPer = toDifficultPer;
     }
 
-    public List<Course> getCreatedCourses() {
+    public Set<Course> getCreatedCourses() {
         return createdCourses;
     }
 
-    public void setCreatedCourses(List<Course> createdCourses) {
+    public void setCreatedCourses(Set<Course> createdCourses) {
         this.createdCourses = createdCourses;
     }
 
-    public List<Enrollment> getEnrolledCourses() {
-        return enrolledCourses;
+    public Set<Course> getCourses() {
+        return courses;
     }
 
-    public void setEnrolledCourses(List<Enrollment> enrolledCourses) {
-        this.enrolledCourses = enrolledCourses;
+    public void setCourses(Set<Course> courses) {
+        this.courses = courses;
     }
 }
