@@ -2,7 +2,6 @@ package com.memrise.backend.services;
 
 import com.memrise.backend.repositories.UserRepository;
 import com.memrise.backend.repositories.LanguageRepository;
-import com.memrise.backend.repositories.LessonRepository;
 import com.memrise.backend.dto.CreateCourseDto;
 import com.memrise.backend.dto.UpdateCourseDto;
 import com.memrise.backend.models.Course;
