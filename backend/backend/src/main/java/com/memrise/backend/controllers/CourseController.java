@@ -1,10 +1,15 @@
 package com.memrise.backend.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.memrise.backend.dto.CourseDto;
 import com.memrise.backend.dto.CreateCourseDto;
 import com.memrise.backend.dto.UpdateCourseDto;
+import com.memrise.backend.mappers.CourseMapper;
 import com.memrise.backend.models.Course;
+import com.memrise.backend.repositories.CourseRepository;
 import com.memrise.backend.services.CourseService;
 
 import java.util.List;
@@ -13,7 +18,11 @@ import java.util.List;
 @RequestMapping("/courses")
 public class CourseController {
 
-    private final CourseService courseService;
+    @Autowired
+    private CourseRepository courseRepository;
+
+    @Autowired
+    private CourseService courseService;
 
     public CourseController(CourseService courseService) {
         this.courseService = courseService;
@@ -26,18 +35,25 @@ public class CourseController {
     }
 
     @GetMapping("/{id}")
-    public Course findOne(@PathVariable Long id) {
-        return courseService.findOne(id);
+    public ResponseEntity<CourseDto> getCourse(@PathVariable Long id) {
+        return courseRepository.findById(id)
+            .map(course -> ResponseEntity.ok(CourseMapper.toDto(course)))
+            .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping
-    public Course create(@RequestBody CreateCourseDto dto) {
-        return courseService.create(dto);
+    public ResponseEntity<CourseDto> createCourse(@RequestBody CreateCourseDto dto) {
+        Course course = courseService.create(dto);
+        return ResponseEntity.ok(CourseMapper.toDto(course));
     }
 
     @PatchMapping("/{id}")
-    public Course update(@PathVariable Long id, @RequestBody UpdateCourseDto dto) {
-        return courseService.update(id, dto);
+    public ResponseEntity<CourseDto> updateCourse(
+        @PathVariable Long id,
+        @RequestBody UpdateCourseDto dto
+    ) {
+        Course updated = courseService.update(id, dto);
+        return ResponseEntity.ok(CourseMapper.toDto(updated));
     }
 
     @DeleteMapping("/{id}")

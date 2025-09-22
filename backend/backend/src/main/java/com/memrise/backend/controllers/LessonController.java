@@ -36,9 +36,25 @@ public class LessonController {
     }
 
     @PatchMapping("/{id}")
-    public Lesson update(@PathVariable Long id, @RequestBody UpdateLessonDto dto) {
-        return lessonService.update(id, dto);
+    public Lesson update(@PathVariable String id, @RequestBody UpdateLessonDto dto) {
+        System.out.println("id:" + id);
+        System.out.println("data:" + dto);
+        if (id == null || id.equals("undefined")) {
+            throw new IllegalArgumentException("Lesson ID is missing or invalid");
+        }
+        Long lessonId = Long.parseLong(id);
+        return lessonService.update(lessonId, dto);
     }
+
+    // In case an update is sent without an id in the URL but is inside the body
+    @PatchMapping
+    public Lesson updateWithBody(@RequestBody UpdateLessonDto dto) {
+        if (dto.getCourseId() == null) {
+            throw new IllegalArgumentException("Lesson ID required");
+        }
+        return lessonService.update(dto.getCourseId(), dto);
+    }
+
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
