@@ -8,6 +8,8 @@ import lombok.Setter;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name = "users")
 @Getter
@@ -27,6 +29,7 @@ public class User {
     @Column(unique = true, nullable = false)
     private String username;
 
+    @JsonIgnore
     private String password;
 
     private Integer toLearnPer = 5;
@@ -37,6 +40,7 @@ public class User {
     // Relationships
     // Courses that this User has created
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL)
+    @JsonIgnore // Prevents infinite recursion
     private Set<Course> createdCourses = new HashSet<>();
 
     // Courses that this User is enrolled in

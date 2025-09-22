@@ -6,6 +6,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import java.util.HashSet;
 
 @Entity
@@ -27,9 +31,11 @@ public class Language {
     // Relations
     // Courses where this Language is the Language the User already knows
     @OneToMany(mappedBy = "knownLanguage", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private Set<Course> knownCourses = new HashSet<>();
 
     // Courses where this Language is the Language the User wants to learn
     @OneToMany(mappedBy = "learnLanguage", cascade = CascadeType.ALL)
+    @JsonManagedReference
     private Set<Course> learnedCourses = new HashSet<>();
 }
