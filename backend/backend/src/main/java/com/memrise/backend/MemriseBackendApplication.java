@@ -25,8 +25,8 @@ public class MemriseBackendApplication {
                                 "http://localhost:3002",
                                 "http://localhost:3003"
                         )
-                        .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
-                        .allowedHeaders("Content-Type", "Authorization")
+                        .allowedMethods("*")
+                        .allowedHeaders("*")
                         .allowCredentials(true);
             }
         };
